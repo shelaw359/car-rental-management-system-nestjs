@@ -1,0 +1,75 @@
+
+### Base URL
+@baseUrl = http://localhost:3000
+
+### Get all cars
+GET {{baseUrl}}/cars
+
+### Get available cars only
+GET {{baseUrl}}/cars/available
+
+### Get cars by location
+GET {{baseUrl}}/cars/location/1
+
+### Get car by ID
+GET {{baseUrl}}/cars/1
+
+### Create a new car
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Toyota Camry",
+  "carManufacturer": "Toyota",
+  "year": "2023",
+  "color": "Silver",
+  "rentalRate": 45.50,
+  "availability": true
+}
+
+### Create another car
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Honda Civic",
+  "carManufacturer": "Honda", 
+  "year": "2024",
+  "color": "Blue",
+  "rentalRate": 40.00,
+  "availability": true
+}
+
+### Create unavailable car
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Ford Mustang",
+  "carManufacturer": "Ford",
+  "year": "2023", 
+  "color": "Red",
+  "rentalRate": 75.00,
+  "availability": false
+}
+
+### Update car - make available and change rate
+PATCH {{baseUrl}}/cars/3
+Content-Type: application/json
+
+{
+  "availability": true,
+  "rentalRate": 70.00
+}
+
+### Update car - change color and rate
+PATCH {{baseUrl}}/cars/1
+Content-Type: application/json
+
+{
+  "color": "Black",
+  "rentalRate": 50.00
+}
+
+### Delete car
+DELETE {{baseUrl}}/cars/2

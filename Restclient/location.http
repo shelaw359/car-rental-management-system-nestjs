@@ -1,0 +1,141 @@
+### Variables
+@baseUrl = http://localhost:3000
+@locationId = 1
+@carId = 1
+
+### ============================================
+### LOCATION ENDPOINTS
+### ============================================
+
+### Create a new location (Do this FIRST!)
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "locationName": "Moi Avenue",
+  "address": "123 Main Street, Nairobi County"
+}
+
+###
+
+### Get all locations
+GET {{baseUrl}}/locations
+
+###
+
+### Get location by ID
+GET {{baseUrl}}/locations/4
+
+###
+
+### Update location
+PATCH {{baseUrl}}/locations/4
+Content-Type: application/json
+
+{
+  "locationName": " Tom Street",
+  "address": "456 Nairobi"
+}
+
+###
+
+### Delete location
+DELETE {{baseUrl}}/locations/2
+
+###
+
+### ============================================
+### CAR ENDPOINTS
+### ============================================
+
+### Create a new car (Make sure location exists first!)
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Camry",
+  "carManufacturer": "Toyota",
+  "year": "2024",
+  "color": "Blue",
+  "rentalRate": 50.00,
+  "availability": true,
+  "locationId": 1
+}
+
+###
+
+### Get all cars
+GET {{baseUrl}}/cars
+
+###
+
+### Get available cars only
+GET {{baseUrl}}/cars/available
+
+###
+
+### Get cars by location
+GET {{baseUrl}}/cars/location/{{locationId}}
+
+###
+
+### Get car by ID
+GET {{baseUrl}}/cars/{{carId}}
+
+###
+
+### Update car
+PATCH {{baseUrl}}/cars/{{carId}}
+Content-Type: application/json
+
+{
+  "color": "Red",
+  "rentalRate": 55.00,
+  "availability": false
+}
+
+###
+
+### Delete car
+DELETE {{baseUrl}}/cars/{{carId}}
+
+###
+
+### ============================================
+### TESTING SEQUENCE (Run in this order)
+### ============================================
+
+### 1. First create a location
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "name": "Airport Branch",
+  "address": "Jomo Kenyatta International Airport",
+  "city": "Nairobi",
+  "state": "Nairobi County",
+  "zipCode": "00100"
+}
+
+###
+
+### 2. Then create a car with the location ID from step 1
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Corolla",
+  "carManufacturer": "Toyota",
+  "year": "2023",
+  "color": "White",
+  "rentalRate": 45.00,
+  "availability": true,
+  "locationId": 1
+}
+
+###
+
+### 3. Get all cars to verify
+GET {{baseUrl}}/cars
+
+###

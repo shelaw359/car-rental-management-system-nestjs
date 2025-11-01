@@ -1,0 +1,141 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### ============================================
+### LOCATIONS
+### ============================================
+
+### Create location
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "locationName": "Downtown Branch",
+  "address": "123 Main Street, Nairobi"
+}
+
+###
+
+### Get all locations
+GET {{baseUrl}}/locations
+
+###
+
+### Get location by ID
+GET {{baseUrl}}/locations/1
+
+###
+
+### Update location
+PATCH {{baseUrl}}/locations/1
+Content-Type: application/json
+
+{
+  "locationName": "Updated Branch",
+  "address": "456 New Street"
+}
+
+###
+
+### Delete location
+DELETE {{baseUrl}}/locations/1
+
+###
+
+### ============================================
+### CARS
+### ============================================
+
+### Create car (create location first!)
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Camry",
+  "carManufacturer": "Toyota",
+  "year": "2024",
+  "color": "Blue",
+  "rentalRate": 50.00,
+  "availability": true,
+  "locationId": 4
+}
+
+###
+
+### Get all cars
+GET {{baseUrl}}/cars
+
+###
+
+### Get available cars
+GET {{baseUrl}}/cars/available
+
+###
+
+### Get cars by location
+GET {{baseUrl}}/cars/location/1
+
+###
+
+### Get car by ID
+GET {{baseUrl}}/cars/1
+
+###
+
+### Update car
+PATCH {{baseUrl}}/cars/1
+Content-Type: application/json
+
+{
+  "color": "Red",
+  "rentalRate": 55.00
+}
+
+###
+
+### Delete car
+DELETE {{baseUrl}}/cars/1
+
+###
+
+### ============================================
+### CUSTOMERS
+### ============================================
+
+### Create customer
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "phoneNumber": "+254712345678",
+  "address": "456 Kenyatta Avenue, Nairobi"
+}
+
+###
+
+### Get all customers
+GET {{baseUrl}}/customers
+
+###
+
+### Get customer by ID
+GET {{baseUrl}}/customers/1
+
+###
+
+### Update customer
+PATCH {{baseUrl}}/customers/1
+Content-Type: application/json
+
+{
+  "phoneNumber": "+254798765432",
+  "address": "789 Uhuru Highway, Nairobi"
+}
+
+###
+
+### Delete customer
+DELETE {{baseUrl}}/customers/1

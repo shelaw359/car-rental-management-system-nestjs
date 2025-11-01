@@ -1,0 +1,289 @@
+### Variables
+@baseUrl = http://localhost:3000
+@adminToken = your_admin_token_here
+@staffToken = your_staff_token_here
+@customerToken = your_customer_token_here
+
+### ============================================
+### AUTHENTICATION (Get Tokens First)
+### ============================================
+
+### Register Admin User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "omar",
+  "lastName": "kanjiro",
+  "email": "omark@example.com",
+  "password": "omar1",
+  "phoneNumber": "+254700000111",
+  "role": "admin"
+}
+
+
+### Register Staff User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "ramadhani",
+  "lastName": "kanjiro",
+  "email": "ramadhani@example.com",
+  "password": "staff12345",
+  "phoneNumber": "+254700000002",
+  "role": "staff"
+}
+
+### Register Customer User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "bilham",
+  "lastName": "asha",
+  "email": "asha@example.com",
+  "password": "asha3",
+  "phoneNumber": "+254700000003",
+  "role": "customer"
+}
+
+### Login as Admin (Get Admin Token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "omark@example.com",
+  "password": "omar1"
+}
+
+
+### Login as Staff (Get Staff Token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ramadhani@example.com",
+  "password": "staff12345"
+}
+
+
+
+### Login as Customer (Get Customer Token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "asha@example.com",
+  "password": "asha3"
+}
+
+### ============================================
+### AUTHORIZATION TESTS - CARS ENDPOINTS
+### ============================================
+
+### 🟢 TEST 1: Admin can create car (Should work - 201)
+POST {{baseUrl}}/cars
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "carModel": "Toyota Camry",
+  "carManufacturer": "Toyota",
+  "year": "2024",
+  "color": "Blue",
+  "rentalRate": 50.00,
+  "availability": true,
+  "locationId": 4
+}
+
+### TEST 2: Staff can create car (Should work - 201)
+POST {{baseUrl}}/cars
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "carModel": "Honda Civic",
+  "carManufacturer": "Honda",
+  "year": "2023",
+  "color": "Red",
+  "rentalRate": 45.00,
+  "availability": true,
+  "locationId": 1
+}
+
+### TEST 3: Customer cannot create car (Should fail - 403 Forbidden)
+POST {{baseUrl}}/cars
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "carModel": "BMW X5",
+  "carManufacturer": "BMW",
+  "year": "2024",
+  "color": "Black",
+  "rentalRate": 100.00,
+  "availability": true,
+  "locationId": 1
+}
+
+###  TEST 4: All roles can view cars (Should work - 200)
+GET {{baseUrl}}/cars
+Authorization: Bearer {{customerToken}}
+
+###  TEST 5: Customer cannot delete car (Should fail - 403)
+DELETE {{baseUrl}}/cars/1
+Authorization: Bearer {{customerToken}}
+
+###  TEST 6: Admin can delete car (Should work - 200)
+DELETE {{baseUrl}}/cars/1
+Authorization: Bearer {{adminToken}}
+
+### ============================================
+### AUTHORIZATION TESTS - LOCATIONS ENDPOINTS
+### ============================================
+
+### TEST 7: Customer cannot create location (Should fail - 403)
+POST {{baseUrl}}/locations
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "locationName": "Test Branch",
+  "address": "123 Test Street"
+}
+
+### TEST 8: Admin can create location (Should work - 201)
+POST {{baseUrl}}/locations
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "locationName": "Main Branch",
+  "address": "456 Admin Street"
+}
+
+### TEST 9: All roles can view locations (Should work - 200)
+GET {{baseUrl}}/locations
+Authorization: Bearer {{customerToken}}
+
+### ============================================
+### AUTHORIZATION TESTS - USERS ENDPOINTS
+### ============================================
+
+### TEST 10: Customer cannot view all users (Should fail - 403)
+GET {{baseUrl}}/users
+Authorization: Bearer {{customerToken}}
+
+### TEST 11: Admin can view all users (Should work - 200)
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+### TEST 12: Staff cannot deactivate users (Should fail - 403)
+PATCH {{baseUrl}}/users/2/deactivate
+Authorization: Bearer {{staffToken}}
+
+###  TEST 13: Admin can deactivate users (Should work - 200)
+PATCH {{baseUrl}}/users/2/deactivate
+Authorization: Bearer {{adminToken}}
+
+### ============================================
+### AUTHORIZATION TESTS - RENTALS ENDPOINTS
+### ============================================
+
+###  TEST 14: Customer can create rental (Should work - 201)
+POST {{baseUrl}}/rentals
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rentalStartDate": "2024-11-01",
+  "rentalEndDate": "2024-11-07",
+  "totalAmount": 350.00,
+  "carId": 2,
+  "customerId": 3
+}
+
+###  TEST 15: Customer can view their own rentals (Should work - 200)
+GET {{baseUrl}}/rentals/customer/3
+Authorization: Bearer {{customerToken}}
+
+###  TEST 16: Customer cannot view other customer's rentals (Should fail - 403)
+GET {{baseUrl}}/rentals/customer/2
+Authorization: Bearer {{customerToken}}
+
+###  TEST 17: Admin can view all rentals (Should work - 200)
+GET {{baseUrl}}/rentals
+Authorization: Bearer {{adminToken}}
+
+### ============================================
+### AUTHORIZATION TESTS - PAYMENTS ENDPOINTS
+### ============================================
+
+###  TEST 18: Customer can make payment (Should work - 201)
+POST {{baseUrl}}/payments
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rentalId": 1,
+  "amount": 350.00,
+  "paymentDate": "2024-10-30",
+  "paymentMethod": "mpesa",
+  "status": "completed"
+}
+
+###  TEST 19: Customer cannot view all payments (Should fail - 403)
+GET {{baseUrl}}/payments
+Authorization: Bearer {{customerToken}}
+
+###  TEST 20: Admin can view all payments (Should work - 200)
+GET {{baseUrl}}/payments
+Authorization: Bearer {{adminToken}}
+
+### ============================================
+### EDGE CASE TESTS
+### ============================================
+
+###  TEST 21: No token provided (Should fail - 401)
+GET {{baseUrl}}/cars
+
+###  TEST 22: Invalid token provided (Should fail - 401)
+GET {{baseUrl}}/cars
+Authorization: Bearer invalid_token_here
+
+###  TEST 23: Customer accessing admin-only endpoint (Should fail - 403)
+DELETE {{baseUrl}}/locations/1
+Authorization: Bearer {{customerToken}}
+
+###  TEST 24: Staff accessing staff-allowed endpoint (Should work - 200)
+PATCH {{baseUrl}}/cars/2
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "availability": false
+}
+
+### ============================================
+### ROLE HIERARCHY VERIFICATION
+### ============================================
+
+###  TEST 25: Admin can do everything staff can (Should work)
+POST {{baseUrl}}/cars
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "carModel": "Admin Created Car",
+  "carManufacturer": "Toyota",
+  "year": "2024",
+  "color": "Green",
+  "rentalRate": 60.00,
+  "availability": true,
+  "locationId": 1
+}
+
+###  TEST 26: Admin can do everything customer can (Should work)
+GET {{baseUrl}}/rentals/customer/3
+Authorization: Bearer {{adminToken}}

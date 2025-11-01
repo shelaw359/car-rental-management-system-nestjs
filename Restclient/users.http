@@ -1,0 +1,515 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### ============================================
+### LOCATIONS
+### ============================================
+
+### Create location
+POST {{baseUrl}}/locations
+Content-Type: application/json
+
+{
+  "locationName": "Downtown Branch",
+  "address": "123 Main Street, Nairobi"
+}
+
+###
+
+### Get all locations
+GET {{baseUrl}}/locations
+
+###
+
+### Get location by ID
+GET {{baseUrl}}/locations/1
+
+###
+
+### Update location
+PATCH {{baseUrl}}/locations/1
+Content-Type: application/json
+
+{
+  "locationName": "Updated Branch",
+  "address": "456 New Street"
+}
+
+###
+
+### Delete location
+DELETE {{baseUrl}}/locations/1
+
+###
+
+### ============================================
+### CARS
+### ============================================
+
+### Create car (create location first!)
+POST {{baseUrl}}/cars
+Content-Type: application/json
+
+{
+  "carModel": "Camry",
+  "carManufacturer": "Toyota",
+  "year": "2024",
+  "color": "Blue",
+  "rentalRate": 50.00,
+  "availability": true,
+  "locationId": 1
+}
+
+###
+
+### Get all cars
+GET {{baseUrl}}/cars
+
+###
+
+### Get available cars
+GET {{baseUrl}}/cars/available
+
+###
+
+### Get cars by location
+GET {{baseUrl}}/cars/location/1
+
+###
+
+### Get car by ID
+GET {{baseUrl}}/cars/1
+
+###
+
+### Update car
+PATCH {{baseUrl}}/cars/1
+Content-Type: application/json
+
+{
+  "color": "Red",
+  "rentalRate": 55.00
+}
+
+###
+
+### Delete car
+DELETE {{baseUrl}}/cars/1
+
+###
+
+### ============================================
+### CUSTOMERS
+### ============================================
+
+### Create customer
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "phoneNumber": "+254712345678",
+  "address": "456 Kenyatta Avenue, Nairobi"
+}
+
+###
+
+### Get all customers
+GET {{baseUrl}}/customers
+
+###
+
+### Get customer by ID
+GET {{baseUrl}}/customers/1
+
+###
+
+### Update customer
+PATCH {{baseUrl}}/customers/1
+Content-Type: application/json
+
+{
+  "phoneNumber": "+254798765432",
+  "address": "789 Uhuru Highway, Nairobi"
+}
+
+###
+
+### Delete customer
+DELETE {{baseUrl}}/customers/1
+
+###
+
+### ============================================
+### INSURANCES
+### ============================================
+
+### Create insurance (create car first!)
+POST {{baseUrl}}/insurances
+Content-Type: application/json
+
+{
+  "carId": 1,
+  "insuranceProvider": "APA Insurance",
+  "policyNumber": "POL-2024-001",
+  "startDate": "2024-01-01",
+  "endDate": "2024-12-31"
+}
+
+###
+
+### Get all insurances
+GET {{baseUrl}}/insurances
+
+###
+
+### Get active insurances
+GET {{baseUrl}}/insurances/active
+
+###
+
+### Get expired insurances
+GET {{baseUrl}}/insurances/expired
+
+###
+
+### Get insurance by ID
+GET {{baseUrl}}/insurances/1
+
+###
+
+### Get insurances by car
+GET {{baseUrl}}/insurances/car/1
+
+###
+
+### Get insurance by policy number
+GET {{baseUrl}}/insurances/policy/POL-2024-001
+
+###
+
+### Update insurance
+PATCH {{baseUrl}}/insurances/1
+Content-Type: application/json
+
+{
+  "endDate": "2025-12-31"
+}
+
+###
+
+### Delete insurance
+DELETE {{baseUrl}}/insurances/1
+
+###
+
+### ============================================
+### RENTALS
+### ============================================
+
+### Create rental (create car and customer first!)
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{
+  "rentalStartDate": "2024-11-01",
+  "rentalEndDate": "2024-11-07",
+  "totalAmount": 350.00,
+  "carId": 1,
+  "customerId": 1
+}
+
+###
+
+### Get all rentals
+GET {{baseUrl}}/rentals
+
+###
+
+### Get rental by ID
+GET {{baseUrl}}/rentals/1
+
+###
+
+### Get rentals by customer
+GET {{baseUrl}}/rentals/customer/1
+
+###
+
+### Update rental
+PATCH {{baseUrl}}/rentals/1
+Content-Type: application/json
+
+{
+  "rentalEndDate": "2024-11-10",
+  "totalAmount": 500.00
+}
+
+###
+
+### Delete rental
+DELETE {{baseUrl}}/rentals/1
+
+###
+
+### ============================================
+### RESERVATIONS
+### ============================================
+
+### Create reservation (create car and customer first!)
+POST {{baseUrl}}/reservations
+Content-Type: application/json
+
+{
+  "reservationDate": "2024-10-30",
+  "pickupDate": "2024-11-15",
+  "returnDate": "2024-11-20",
+  "carId": 1,
+  "customerId": 1
+}
+
+###
+
+### Get all reservations
+GET {{baseUrl}}/reservations
+
+###
+
+### Get reservation by ID
+GET {{baseUrl}}/reservations/1
+
+###
+
+### Get reservations by customer
+GET {{baseUrl}}/reservations/customer/1
+
+###
+
+### Update reservation
+PATCH {{baseUrl}}/reservations/1
+Content-Type: application/json
+
+{
+  "pickupDate": "2024-11-16",
+  "returnDate": "2024-11-22"
+}
+
+###
+
+### Delete reservation
+DELETE {{baseUrl}}/reservations/1
+
+###
+
+### ============================================
+### MAINTENANCE
+### ============================================
+
+### Create maintenance (create car first!)
+POST {{baseUrl}}/maintenances
+Content-Type: application/json
+
+{
+  "carId": 1,
+  "maintenanceDate": "2024-10-30",
+  "description": "Oil change and tire rotation",
+  "cost": 150.00
+}
+
+###
+
+### Get all maintenances
+GET {{baseUrl}}/maintenances
+
+###
+
+### Get maintenance by ID
+GET {{baseUrl}}/maintenances/1
+
+###
+
+### Get maintenances by car
+GET {{baseUrl}}/maintenances/car/1
+
+###
+
+### Get total maintenance cost by car
+GET {{baseUrl}}/maintenances/car/1/total-cost
+
+###
+
+### Update maintenance
+PATCH {{baseUrl}}/maintenances/1
+Content-Type: application/json
+
+{
+  "description": "Oil change, tire rotation, and brake inspection",
+  "cost": 200.00
+}
+
+###
+
+### Delete maintenance
+DELETE {{baseUrl}}/maintenances/1
+
+###
+
+### ============================================
+### PAYMENTS
+### ============================================
+
+### Create payment (create rental first!)
+POST {{baseUrl}}/payments
+Content-Type: application/json
+
+{
+  "rentalId": 1,
+  "amount": 350.00,
+  "paymentDate": "2024-10-30",
+  "paymentMethod": "mpesa",
+  "status": "completed"
+}
+
+###
+
+### Get all payments
+GET {{baseUrl}}/payments
+
+###
+
+### Get payment by ID
+GET {{baseUrl}}/payments/1
+
+###
+
+### Get payments by rental
+GET {{baseUrl}}/payments/rental/1
+
+###
+
+### Update payment
+PATCH {{baseUrl}}/payments/1
+Content-Type: application/json
+
+{
+  "status": "refunded",
+  "amount": 350.00
+}
+
+###
+
+### Delete payment
+DELETE {{baseUrl}}/payments/1
+
+###
+
+### Create payment with CASH method
+POST {{baseUrl}}/payments
+Content-Type: application/json
+
+{
+  "rentalId": 1,
+  "amount": 500.00,
+  "paymentDate": "2024-10-30",
+  "paymentMethod": "cash",
+  "status": "pending"
+}
+
+###
+
+### ============================================
+### USERS
+### ============================================
+
+### Create user (admin)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Admin",
+  "lastName": "User",
+  "email": "admin@example.com",
+  "password": "password123",
+  "phoneNumber": "+254712345678",
+  "address": "123 Admin Street, Nairobi",
+  "driverLicenseNumber": "DL123456",
+  "role": "admin"
+}
+
+###
+
+### Create user (customer)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane.doe@example.com",
+  "password": "securepass123",
+  "phoneNumber": "+254798765432",
+  "role": "customer"
+}
+
+###
+
+### Create user (staff)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Staff",
+  "lastName": "Member",
+  "email": "staff@example.com",
+  "password": "staff12345",
+  "role": "staff"
+}
+
+###
+
+### Get all users
+GET {{baseUrl}}/users
+
+###
+
+### Get user by ID
+GET {{baseUrl}}/users/1
+
+###
+
+### Update user
+PATCH {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "phoneNumber": "+254700000000",
+  "address": "456 Updated Street, Nairobi"
+}
+
+###
+
+### Change password
+PATCH {{baseUrl}}/users/1/change-password
+Content-Type: application/json
+
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword456"
+}
+
+###
+
+### Deactivate user
+PATCH {{baseUrl}}/users/1/deactivate
+
+###
+
+### Activate user
+PATCH {{baseUrl}}/users/1/activate
+
+###
+
+### Delete user
+DELETE {{baseUrl}}/users/1
