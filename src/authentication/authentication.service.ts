@@ -2,9 +2,9 @@ import { Injectable, UnauthorizedException, ConflictException, Inject } from '@n
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { UserService } from '../users/users.service';
-import { RegisterDto } from 'src/dto/register.dto'; 
-import * as bcrypt from 'bcrypt';
-import { MyLogger } from 'src/logger/logger.service'; 
+import { RegisterDto } from 'src/dto/register.dto';
+import { MyLogger } from 'src/logger/logger.service';
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -16,26 +16,19 @@ export class AuthService {
 
   async validateUser(email: string, password: string): Promise<any> {
     this.logger.log(`Validating user: ${email}`, 'AuthService');
-    
+
     const user = await this.userService.findByEmail(email);
     if (!user) {
       this.logger.warn(`User not found: ${email}`, 'AuthService');
       return null;
     }
 
-    // DEBUG: Password comparison details
-    this.logger.debug(`Input password: "${password}"`, 'AuthService');
-    this.logger.debug(`Stored hash: ${user.password}`, 'AuthService');
-    this.logger.debug(`Password length: ${password.length}`, 'AuthService');
-
+    // Verify password using bcrypt (UserService hashes during creation)
+    const bcrypt = await import('bcrypt');
     const isPasswordValid = await bcrypt.compare(password, user.password);
-    
-    // DEBUG: Log the comparison result
-    this.logger.debug(`Password comparison result: ${isPasswordValid}`, 'AuthService');
-    
+
     if (!isPasswordValid) {
       this.logger.error(`Invalid password for user: ${email}`, 'AuthService');
-      this.logger.error(`Expected hash: ${user.password}`, 'AuthService');
       return null;
     }
 
@@ -60,18 +53,15 @@ export class AuthService {
 
   async register(registerDto: RegisterDto) {
     this.logger.log(`Registration attempt: ${registerDto.email}`, 'AuthService');
-    
+
     const existingUser = await this.userService.findByEmail(registerDto.email);
     if (existingUser) {
       this.logger.error(`Email already exists: ${registerDto.email}`, '', 'AuthService');
       throw new ConflictException('Email already exists');
     }
 
-    const hashedPassword = await bcrypt.hash(registerDto.password, 10);
-    const user = await this.userService.create({
-      ...registerDto,
-      password: hashedPassword,
-    });
+    // ✅ Let UserService handle password hashing
+    const user = await this.userService.create(registerDto);
 
     this.logger.log(`User registered successfully: ${user.userId}`, 'AuthService');
     return {
@@ -89,11 +79,11 @@ export class AuthService {
 
   async login(user: any) {
     this.logger.log(`Login successful, generating tokens for: ${user.email}`, 'AuthService');
-    
-    const payload = { 
-      email: user.email, 
+
+    const payload = {
+      email: user.email,
       sub: user.userId,
-      role: user.role 
+      role: user.role,
     };
 
     const accessToken = this.jwtService.sign(payload);
@@ -115,7 +105,7 @@ export class AuthService {
 
   async refreshToken(refreshToken: string) {
     this.logger.log('Refresh token attempt', 'AuthService');
-    
+
     try {
       const payload = this.jwtService.verify(refreshToken);
       const user = await this.userService.findOne(payload.sub);
@@ -125,10 +115,10 @@ export class AuthService {
         throw new UnauthorizedException('Invalid refresh token');
       }
 
-      const newPayload = { 
-        email: user.email, 
+      const newPayload = {
+        email: user.email,
         sub: user.userId,
-        role: user.role 
+        role: user.role,
       };
 
       const accessToken = this.jwtService.sign(newPayload);
@@ -146,13 +136,13 @@ export class AuthService {
   // Helper method for login endpoint
   async loginWithCredentials(email: string, password: string) {
     this.logger.log(`Login attempt: ${email}`, 'AuthService');
-    
+
     const user = await this.validateUser(email, password);
     if (!user) {
       this.logger.error(`Invalid credentials: ${email}`, '', 'AuthService');
       throw new UnauthorizedException('Invalid credentials');
     }
-    
+
     this.logger.log(`Login successful: ${email}`, 'AuthService');
     return this.login(user);
   }

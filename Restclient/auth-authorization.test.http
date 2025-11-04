@@ -1,0 +1,38 @@
+### Variables
+@baseUrl = http://localhost:3000
+
+### Test 1: Register New User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "harry",
+  "lastName": "maguire",
+ "email": "harry@gmail.com",
+ "password": "harry3",
+  "phoneNumber": "+254711133187"
+ }
+
+###
+
+### Test 2: Login New User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "harry@gmail.com",
+  "password": "harry3"
+}
+
+
+### 
+> {%
+client.global.set("authToken", response.body.access_token);
+client.log("Token: " + response.body.access_token);
+%}
+
+###
+
+
+
+
